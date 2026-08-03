@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function ProductDetailPage() {
   const { slug } = useParams();
-  const { addItem } = useCartStore();
+  const { addItem, openCart } = useCartStore();
   
   // Determine images based on slug
   let productImages = [
@@ -126,6 +126,7 @@ export default function ProductDetailPage() {
               image: product.images[0],
               quantity: 1
             });
+            openCart();
           }}>
             <MagneticButton className="w-full md:w-auto bg-obsidian text-gallery px-12 py-4 uppercase font-sans text-xs tracking-widest hover:bg-gold hover:text-obsidian transition-colors">
               Add to Cart

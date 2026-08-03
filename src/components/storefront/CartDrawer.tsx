@@ -42,25 +42,35 @@ export function CartDrawer() {
                   <p className="font-sans text-xs uppercase tracking-widest">Cart is empty</p>
                 </div>
               ) : (
-                items.map((item) => (
-                  <div key={item.id} className="flex gap-4">
-                    <div className="w-24 h-32 bg-white rounded-sm overflow-hidden border border-obsidian/10">
-                      <img src={item.image} alt={item.name} className="w-full h-full object-cover mix-blend-multiply" />
-                    </div>
-                    <div className="flex-1 flex flex-col justify-between py-2">
-                      <div>
-                        <h3 className="font-display text-lg uppercase">{item.name}</h3>
-                        <p className="font-sans text-xs tracking-widest text-obsidian/70 mt-1">{item.price}</p>
+                <AnimatePresence mode="popLayout">
+                  {items.map((item) => (
+                    <motion.div 
+                      key={item.id} 
+                      layout
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                      className="flex gap-4"
+                    >
+                      <div className="w-24 h-32 bg-white rounded-sm overflow-hidden border border-obsidian/10">
+                        <img src={item.image} alt={item.name} className="w-full h-full object-cover mix-blend-multiply" />
                       </div>
-                      <div className="flex justify-between items-end">
-                        <span className="font-sans text-xs">Qty: {item.quantity}</span>
-                        <button onClick={() => removeItem(item.id)} className="text-obsidian/50 hover:text-obsidian transition-colors">
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                      <div className="flex-1 flex flex-col justify-between py-2">
+                        <div>
+                          <h3 className="font-display text-lg uppercase">{item.name}</h3>
+                          <p className="font-sans text-xs tracking-widest text-obsidian/70 mt-1">{item.price}</p>
+                        </div>
+                        <div className="flex justify-between items-end">
+                          <span className="font-sans text-xs">Qty: {item.quantity}</span>
+                          <button onClick={() => removeItem(item.id)} className="text-obsidian/50 hover:text-obsidian transition-colors">
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                ))
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
               )}
             </div>
 

@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #050505;
-  --color-gallery: #F9F9F7;
-  --color-silver: #8C8C8C;
-  --color-gold: #C9A25E;
+  --color-obsidian: oklch(15.2% 0 0);
+  --color-gallery: oklch(97.5% 0.005 100);
+  --color-silver: oklch(62% 0 0);
+  --color-gold: oklch(71% 0.11 82);
   
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), ui-serif, Georgia, serif;

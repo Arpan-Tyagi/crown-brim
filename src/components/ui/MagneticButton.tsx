@@ -33,7 +33,7 @@ export function MagneticButton({ children, className = "", onClick }: MagneticBu
       onMouseLeave={reset}
       onClick={onClick}
       animate={{ x: position.x, y: position.y }}
-      transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
+      transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.1 }}
       className={`relative inline-flex items-center justify-center overflow-hidden rounded-full ${className}`}
     >
       {children}

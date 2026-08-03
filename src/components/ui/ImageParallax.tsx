@@ -24,6 +24,7 @@ export function ImageParallax({ src, alt, className = "", priority = false, inte
     // Use GSAP ScrollTrigger to move the image inside its overflow-hidden container
     const animation = gsap.to(imageRef.current, {
       yPercent: intensity,
+      scale: 1.05,
       ease: "none",
       scrollTrigger: {
         trigger: containerRef.current,

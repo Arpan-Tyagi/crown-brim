@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { StaggeredText } from "@/components/ui/StaggeredText";
 import { ImageParallax } from "@/components/ui/ImageParallax";
+import Image from "next/image";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -56,10 +57,12 @@ export default function LandingPage() {
       {/* 1. HERO SECTION */}
       <section className="relative w-full h-screen overflow-hidden">
         <div ref={heroRef} className="absolute inset-0">
-          <img
+          <Image
             src="/Figure_standing_in_concrete_plaza_202608032240.jpeg"
             alt="Luxury Cap Model"
-            className="w-full h-full object-contain object-center opacity-60"
+            fill
+            priority
+            className="object-contain object-center opacity-60"
           />
         </div>
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none mix-blend-exclusion">
@@ -140,10 +143,12 @@ export default function LandingPage() {
               ].map((item, i) => (
                 <div key={i} className="w-[30vw] flex-shrink-0 group cursor-pointer">
                   <div className="aspect-[3/4] overflow-hidden rounded-sm relative border border-gallery/10 bg-gallery/5">
-                    <img
+                    <Image
                       src={item.img}
                       alt={item.name}
-                      className="w-full h-full object-cover transition-transform duration-[1.5s] ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105 opacity-80 group-hover:opacity-100"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 30vw"
+                      className="object-cover transition-transform duration-[1.5s] ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105 opacity-80 group-hover:opacity-100"
                     />
                   </div>
                   <div className="flex justify-between items-center mt-6">

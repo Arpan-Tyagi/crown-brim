@@ -56,11 +56,11 @@ export function CustomCursor() {
     <>
       <div
         ref={cursorRef}
-        className="fixed top-0 left-0 w-8 h-8 border border-gold rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 mix-blend-difference hidden md:block"
+        className="fixed top-0 left-0 w-8 h-8 border-2 border-gold/70 rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 hidden md:block shadow-sm shadow-obsidian"
       />
       <div
         ref={cursorDotRef}
-        className="fixed top-0 left-0 w-2 h-2 bg-gallery rounded-full pointer-events-none z-[10000] -translate-x-1/2 -translate-y-1/2 mix-blend-difference hidden md:block"
+        className="fixed top-0 left-0 w-2 h-2 bg-gold rounded-full pointer-events-none z-[10000] -translate-x-1/2 -translate-y-1/2 hidden md:block shadow-sm shadow-obsidian"
       />
     </>
   );

@@ -19,7 +19,7 @@ export default function DashboardOverview() {
             <div className="p-2 bg-obsidian/5 rounded-sm">
               <DollarSign className="w-5 h-5 text-obsidian" />
             </div>
-            <span className="flex items-center text-xs font-sans tracking-widest text-emerald-600 bg-emerald-50 px-2 py-1 rounded-sm">
+            <span className="flex items-center text-xs font-sans tracking-widest text-obsidian bg-obsidian/5 border border-obsidian/10 px-2 py-1 rounded-sm">
               +14% <ArrowUpRight className="w-3 h-3 ml-1" />
             </span>
           </div>
@@ -35,7 +35,7 @@ export default function DashboardOverview() {
             <div className="p-2 bg-obsidian/5 rounded-sm">
               <Package className="w-5 h-5 text-obsidian" />
             </div>
-            <span className="flex items-center text-xs font-sans tracking-widest text-emerald-600 bg-emerald-50 px-2 py-1 rounded-sm">
+            <span className="flex items-center text-xs font-sans tracking-widest text-obsidian bg-obsidian/5 border border-obsidian/10 px-2 py-1 rounded-sm">
               +8% <ArrowUpRight className="w-3 h-3 ml-1" />
             </span>
           </div>
@@ -51,7 +51,7 @@ export default function DashboardOverview() {
             <div className="p-2 bg-obsidian/5 rounded-sm">
               <Users className="w-5 h-5 text-obsidian" />
             </div>
-            <span className="flex items-center text-xs font-sans tracking-widest text-rose-600 bg-rose-50 px-2 py-1 rounded-sm">
+            <span className="flex items-center text-xs font-sans tracking-widest text-silver bg-obsidian/5 border border-obsidian/10 px-2 py-1 rounded-sm">
               -2% <ArrowDownRight className="w-3 h-3 ml-1" />
             </span>
           </div>
@@ -62,13 +62,23 @@ export default function DashboardOverview() {
         </div>
 
         {/* Chart Area placeholder (Spans 2 cols) */}
-        <div className="md:col-span-2 bg-white border border-obsidian/10 p-6 rounded-sm shadow-sm h-96 flex flex-col">
-          <h3 className="font-sans text-xs uppercase tracking-widest text-silver mb-6">Revenue Trajectory</h3>
-          <div className="flex-1 flex items-end gap-2">
-            {/* Minimalist fake bar chart */}
-            {[40, 60, 45, 80, 55, 90, 75, 100, 85, 95, 60, 110].map((h, i) => (
-              <div key={i} className="flex-1 bg-obsidian/10 hover:bg-gold transition-colors duration-500 rounded-t-sm" style={{ height: `${h}%` }}></div>
-            ))}
+        <div className="md:col-span-2 bg-white border border-obsidian/10 p-6 rounded-sm shadow-sm h-96 flex flex-col relative group overflow-hidden">
+          <h3 className="font-sans text-xs uppercase tracking-widest text-silver mb-6 z-10">Revenue Trajectory</h3>
+          <div className="flex-1 relative w-full mt-4">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="w-full h-full overflow-visible">
+              <path 
+                d="M0,80 C10,70 20,90 30,60 C40,30 50,70 60,40 C70,10 80,50 90,20 C95,5 100,10 100,10 L100,100 L0,100 Z" 
+                fill="currentColor" 
+                className="text-obsidian/5 group-hover:text-gold/10 transition-colors duration-700" 
+              />
+              <path 
+                d="M0,80 C10,70 20,90 30,60 C40,30 50,70 60,40 C70,10 80,50 90,20 C95,5 100,10 100,10" 
+                fill="none" 
+                stroke="currentColor" 
+                strokeWidth="0.5" 
+                className="text-obsidian group-hover:text-gold transition-colors duration-700 drop-shadow-md" 
+              />
+            </svg>
           </div>
         </div>
 
